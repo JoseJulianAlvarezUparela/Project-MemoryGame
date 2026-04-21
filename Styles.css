@@ -4,15 +4,17 @@
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
+
 body {
   background-color: #f4c531;
 }
 
-
+/* CONTENEDOR PRINCIPAL */
 .wrapper {
   box-sizing: content-box;
-  width: 26.87em;
-  padding: 2.5em 3em;
+  width: 90%;
+  max-width: 26.87em;
+  padding: 2em;
   background-color: #ffffff;
   position: absolute;
   transform: translate(-50%, -50%);
@@ -22,13 +24,12 @@ body {
   box-shadow: 0 0.9em 2.8em rgba(86, 66, 0, 0.2);
 }
 
-
-
+/* GRID DEL JUEGO */
 .game-container {
-  position: relative;
   width: 100%;
   display: grid;
   gap: 0.6em;
+  grid-template-columns: repeat(4, 1fr); /* adaptable */
 }
 
 .stats-container {
@@ -40,11 +41,12 @@ body {
   font-weight: 600;
 }
 
+/* TARJETAS */
 .card-container {
-  position: relative;
-  width: 6.25em;
-  height: 6.25em;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* mantiene cuadrado */
   cursor: pointer;
+  position: relative;
 }
 
 .card-before,
@@ -63,7 +65,7 @@ body {
 
 .card-before {
   background-color: #f4c531;
-  font-size: 2.8em;
+  font-size: 2em;
   font-weight: 600;
 }
 
@@ -80,7 +82,7 @@ body {
   transform: rotateY(0deg);
 }
 
-
+/* CONTROLES */
 .controls-container {
   position: absolute;
   display: flex;
@@ -96,30 +98,74 @@ body {
 button {
   border: none;
   border-radius: 0.3em;
-  padding: 1em 1.5em;
+  padding: 0.8em 1.2em;
   cursor: pointer;
 }
+
 #stop {
-  font-size: 1.1em;
+  font-size: 1em;
   display: block;
-  margin: 1.1em auto 0 auto;
+  margin: 1em auto 0 auto;
   background-color: #000000;
   color: #ffffff;
 }
+
 .controls-container button {
-  font-size: 1.3em;
+  font-size: 1.2em;
   box-shadow: 0 0.6em 2em rgba(86, 66, 0, 0.2);
 }
+
 .hide {
   display: none;
 }
+
 #result {
   text-align: center;
 }
+
 #result h2 {
-  font-size: 2.5em;
+  font-size: 2em;
 }
+
 #result h4 {
-  font-size: 1.8em;
+  font-size: 1.5em;
   margin: 0.6em 0 1em 0;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 1.5em;
+  }
+
+  .game-container {
+    grid-template-columns: repeat(3, 1fr); /* menos columnas */
+  }
+
+  .card-before {
+    font-size: 1.5em;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    width: 95%;
+    padding: 1em;
+  }
+
+  .game-container {
+    grid-template-columns: repeat(2, 1fr); /* móvil */
+  }
+
+  .card-before {
+    font-size: 1.2em;
+  }
+
+  #result h2 {
+    font-size: 1.5em;
+  }
+
+  #result h4 {
+    font-size: 1.2em;
+  }
 }
